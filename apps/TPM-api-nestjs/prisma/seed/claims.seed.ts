@@ -1,15 +1,16 @@
-import { PrismaClient, ClaimStatus } from '@prisma/client';
+// import { PrismaClient, ClaimStatus } from '@prisma/client';
+import { PrismaClient, ClaimStatus, type Claim, type Settlement } from '@prisma/client';
 
+type SeedClaimsResult = {
+  claims: Claim[];
+  settlements: Settlement[];
+};
 interface SeedDeps {
   customers: { id: string }[];
   promotions: { id: string }[];
   users: { id: string; role: string }[];
 }
-
-export async function seedClaims(
-  prisma: PrismaClient,
-  deps: SeedDeps,
-) {
+export async function seedClaims(prisma: PrismaClient, deps: SeedDeps): Promise<SeedClaimsResult> {
   console.log('  Seeding claims and settlements...');
 
   const financeUsers = deps.users.filter((u) => u.role === 'FINANCE');
@@ -163,9 +164,7 @@ export async function seedClaims(
   );
 
   // --- Create settlements for SETTLED claims ---
-  const settledClaims = claims.filter(
-    (_, i) => claimsData[i].status === ClaimStatus.SETTLED,
-  );
+  const settledClaims = claims.filter((_, i) => claimsData[i].status === ClaimStatus.SETTLED);
 
   const settlementsData = [
     {

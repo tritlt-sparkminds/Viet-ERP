@@ -1,9 +1,17 @@
-import { PrismaClient, Channel } from '@prisma/client';
+// import { PrismaClient, Channel } from '@prisma/client';
+import { PrismaClient, Channel, type Customer } from '@prisma/client';
+
+type SeedCustomer = {
+  id: string;
+  code: string;
+  name: string;
+  channel: Channel;
+};
 
 export async function seedCustomers(
   prisma: PrismaClient,
   companyId: string,
-) {
+): Promise<SeedCustomer[]> {
   console.log('  Seeding customers...');
 
   const customersData = [

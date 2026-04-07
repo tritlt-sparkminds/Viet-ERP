@@ -1,9 +1,19 @@
+// import {
+//   PrismaClient,
+//   BudgetFundType,
+//   BudgetApprovalStatus,
+//   FundType,
+//   AllocationStatus,
+// } from '@prisma/client';
 import {
   PrismaClient,
   BudgetFundType,
   BudgetApprovalStatus,
   FundType,
   AllocationStatus,
+  type Budget,
+  type BudgetAllocation,
+  type Fund,
 } from '@prisma/client';
 
 interface GeoUnits {
@@ -12,12 +22,18 @@ interface GeoUnits {
   provinces: { id: string }[];
 }
 
+type SeedBudgetsResult = {
+  budgets: Budget[];
+  allocations: BudgetAllocation[];
+  funds: Fund[];
+};
+
 export async function seedBudgets(
   prisma: PrismaClient,
   companyId: string,
   adminUserId: string,
   geoUnits: GeoUnits,
-) {
+): Promise<SeedBudgetsResult> {
   console.log('  Seeding budgets, allocations, and funds...');
 
   // --- 4 Quarterly Budgets for 2026 ---
@@ -231,7 +247,9 @@ export async function seedBudgets(
     ),
   );
 
-  console.log(`  Created ${budgets.length} budgets, ${regionAllocs.length + 1} allocations, ${funds.length} funds`);
+  console.log(
+    `  Created ${budgets.length} budgets, ${regionAllocs.length + 1} allocations, ${funds.length} funds`,
+  );
 
   return {
     budgets,

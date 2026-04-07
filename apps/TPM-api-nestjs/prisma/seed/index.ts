@@ -1,3 +1,4 @@
+// import { PrismaClient } from '@prisma/client';
 import { PrismaClient } from '@prisma/client';
 import { seedCompany } from './company.seed';
 import { seedUsers } from './users.seed';

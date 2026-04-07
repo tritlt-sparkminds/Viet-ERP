@@ -1,5 +1,5 @@
-import { PrismaClient, TransactionType } from '@prisma/client';
-
+// import { PrismaClient, TransactionType } from '@prisma/client';
+import { PrismaClient, TransactionType, type Transaction } from '@prisma/client';
 interface SeedDeps {
   funds: { id: string }[];
   promotions: { id: string }[];
@@ -9,7 +9,7 @@ interface SeedDeps {
 export async function seedTransactions(
   prisma: PrismaClient,
   deps: SeedDeps,
-) {
+): Promise<Transaction[]> {
   console.log('  Seeding transactions...');
 
   const transactionsData = [

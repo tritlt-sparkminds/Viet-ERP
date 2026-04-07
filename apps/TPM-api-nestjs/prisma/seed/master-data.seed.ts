@@ -1,6 +1,16 @@
-import { PrismaClient, GeographicLevel } from '@prisma/client';
+// import { PrismaClient, GeographicLevel } from '@prisma/client';
+import { PrismaClient, GeographicLevel, type GeographicUnit } from '@prisma/client';
 
-export async function seedGeographicUnits(prisma: PrismaClient) {
+type SeedGeographicUnitsResult = {
+  country: GeographicUnit;
+  regions: GeographicUnit[];
+  provinces: GeographicUnit[];
+  all: GeographicUnit[];
+};
+
+export async function seedGeographicUnits(
+  prisma: PrismaClient,
+): Promise<SeedGeographicUnitsResult> {
   console.log('  Seeding geographic units...');
 
   // 1. Country
@@ -47,10 +57,22 @@ export async function seedGeographicUnits(prisma: PrismaClient) {
     { code: 'VN-BN', name: 'Bac Ninh', nameEn: 'Bac Ninh', regionIndex: 0, sortOrder: 4 },
     // Central
     { code: 'VN-DN', name: 'Da Nang', nameEn: 'Da Nang', regionIndex: 1, sortOrder: 1 },
-    { code: 'VN-TTH', name: 'Thua Thien Hue', nameEn: 'Thua Thien Hue', regionIndex: 1, sortOrder: 2 },
+    {
+      code: 'VN-TTH',
+      name: 'Thua Thien Hue',
+      nameEn: 'Thua Thien Hue',
+      regionIndex: 1,
+      sortOrder: 2,
+    },
     { code: 'VN-KH', name: 'Khanh Hoa', nameEn: 'Khanh Hoa', regionIndex: 1, sortOrder: 3 },
     // Southern
-    { code: 'VN-HCM', name: 'Ho Chi Minh', nameEn: 'Ho Chi Minh City', regionIndex: 2, sortOrder: 1 },
+    {
+      code: 'VN-HCM',
+      name: 'Ho Chi Minh',
+      nameEn: 'Ho Chi Minh City',
+      regionIndex: 2,
+      sortOrder: 1,
+    },
     { code: 'VN-BD', name: 'Binh Duong', nameEn: 'Binh Duong', regionIndex: 2, sortOrder: 2 },
     { code: 'VN-DN2', name: 'Dong Nai', nameEn: 'Dong Nai', regionIndex: 2, sortOrder: 3 },
     { code: 'VN-CT', name: 'Can Tho', nameEn: 'Can Tho', regionIndex: 2, sortOrder: 4 },
@@ -73,7 +95,9 @@ export async function seedGeographicUnits(prisma: PrismaClient) {
   );
 
   const allUnits = [vietnam, ...regions, ...provinces];
-  console.log(`  Created ${allUnits.length} geographic units (1 country, ${regions.length} regions, ${provinces.length} provinces)`);
+  console.log(
+    `  Created ${allUnits.length} geographic units (1 country, ${regions.length} regions, ${provinces.length} provinces)`,
+  );
 
   return {
     country: vietnam,

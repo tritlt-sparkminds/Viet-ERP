@@ -1,9 +1,7 @@
+// import { PrismaClient } from '@prisma/client';
 import { PrismaClient } from '@prisma/client';
 
-export async function seedProducts(
-  prisma: PrismaClient,
-  companyId: string,
-) {
+export async function seedProducts(prisma: PrismaClient, companyId: string) {
   console.log('  Seeding products...');
 
   const productsData = [
@@ -81,18 +79,18 @@ export async function seedProducts(
     },
     {
       sku: 'LAYS-52G',
-      name: 'Lay\'s Khoai Tay Chien 52g',
+      name: "Lay's Khoai Tay Chien 52g",
       category: 'Snack',
-      brand: 'Lay\'s',
+      brand: "Lay's",
       cogs: 5500,
       price: 10000,
       unit: 'GOI',
     },
     {
       sku: 'OSTAR-80G',
-      name: 'O\'Star Snack Cua 80g',
+      name: "O'Connor Snack Cua 80g",
       category: 'Snack',
-      brand: 'O\'Star',
+      brand: "O'Connor",
       cogs: 6500,
       price: 12000,
       unit: 'GOI',

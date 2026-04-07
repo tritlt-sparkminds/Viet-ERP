@@ -1,16 +1,12 @@
-import { PrismaClient, PromotionStatus } from '@prisma/client';
-
+// import { PrismaClient, PromotionStatus, type Promotion } from '@prisma/client';
+import { PrismaClient, PromotionStatus, type Promotion } from '@prisma/client';
 interface SeedDeps {
   companyId: string;
   customers: { id: string; name: string }[];
   funds: { id: string }[];
   users: { id: string; role: string }[];
 }
-
-export async function seedPromotions(
-  prisma: PrismaClient,
-  deps: SeedDeps,
-) {
+export async function seedPromotions(prisma: PrismaClient, deps: SeedDeps): Promise<Promotion[]> {
   console.log('  Seeding promotions...');
 
   // Pick KAM users for createdById
@@ -60,7 +56,7 @@ export async function seedPromotions(
     {
       code: 'PROMO-2026-004',
       name: 'Back To School - Snack Combo',
-      description: 'Khuyen mai mua lai truong - combo Lay\'s + O\'Star',
+      description: `Khuyen mai mua lai truong - combo Lay\'s + O\'Star`,
       status: PromotionStatus.PLANNED,
       startDate: new Date('2026-08-15'),
       endDate: new Date('2026-09-30'),

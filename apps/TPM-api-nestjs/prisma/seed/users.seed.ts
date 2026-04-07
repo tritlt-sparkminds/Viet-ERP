@@ -1,12 +1,10 @@
-import { PrismaClient, Role } from '@prisma/client';
+// import { PrismaClient, Role } from '@prisma/client';
+import { PrismaClient, Role, type User } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 
 const DEFAULT_PASSWORD = 'admin123';
 
-export async function seedUsers(
-  prisma: PrismaClient,
-  companyId: string,
-) {
+export async function seedUsers(prisma: PrismaClient, companyId: string): Promise<User[]> {
   console.log('  Seeding users...');
 
   const passwordHash = await bcrypt.hash(DEFAULT_PASSWORD, 10);

@@ -10,7 +10,7 @@ import { CreateFundDto } from './dto/create-fund.dto';
 import { UpdateFundDto } from './dto/update-fund.dto';
 import { FundQueryDto } from './dto/fund-query.dto';
 import { createPaginatedResponse, getPaginationParams } from '../../common/dto/pagination.dto';
-import { Prisma } from '.prisma/tpm-nestjs-client';
+import { Prisma } from '@prisma/client';
 
 @Injectable()
 export class FundsService {

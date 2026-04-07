@@ -10,7 +10,7 @@ import { CreateCustomerDto } from './dto/create-customer.dto';
 import { UpdateCustomerDto } from './dto/update-customer.dto';
 import { CustomerQueryDto } from './dto/customer-query.dto';
 import { createPaginatedResponse, getPaginationParams } from '../../common/dto/pagination.dto';
-import { Prisma } from '.prisma/tpm-nestjs-client';
+import { Prisma } from '@prisma/client';
 
 @Injectable()
 export class CustomersService {
