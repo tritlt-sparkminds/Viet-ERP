@@ -57,59 +57,58 @@ function getSSOProvider() {
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY)
     return [];
 
-  const { createSupabaseSSOProvider } = require("@prismy/sso");
+  // const { createSupabaseSSOProvider } = require("@prismy/sso");
 
   return [
-    createSupabaseSSOProvider({
-      appId: "hrm" as const,
-      supabaseUrl: process.env.SUPABASE_URL,
-      supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
-      findLocalUser: async ({ id }: { id: string }) => {
-        const user = await db.user.findUnique({
-          where: { id },
-          include: { tenant: true },
-        });
-        return user ? { id: user.id, tenantId: user.tenantId } : null;
-      },
-      createLocalUser: async ({
-        email,
-        name,
-        role,
-        organizationId,
-      }: {
-        email: string;
-        name: string;
-        role: string;
-        organizationId: string;
-      }) => {
-        // Find or create tenant mapped to this Supabase organization
-        let tenant = await db.tenant.findFirst({
-          where: { code: `sso-${organizationId}` },
-        });
-        if (!tenant) {
-          tenant = await db.tenant.create({
-            data: {
-              name: `SSO Organization`,
-              code: `sso-${organizationId}`,
-              isActive: true,
-            },
-          });
-        }
-
-        const bcryptLib = await import("bcryptjs");
-        const user = await db.user.create({
-          data: {
-            email,
-            name,
-            passwordHash: await bcryptLib.default.hash(crypto.randomUUID(), 10),
-            role: (role as UserRole) || "VIEWER",
-            tenantId: tenant.id,
-            isActive: true,
-          },
-        });
-        return { id: user.id, tenantId: tenant.id };
-      },
-    }),
+    // createSupabaseSSOProvider({
+    //   appId: "hrm" as const,
+    //   supabaseUrl: process.env.SUPABASE_URL,
+    //   supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    //   findLocalUser: async ({ id }: { id: string }) => {
+    //     const user = await db.user.findUnique({
+    //       where: { id },
+    //       include: { tenant: true },
+    //     });
+    //     return user ? { id: user.id, tenantId: user.tenantId } : null;
+    //   },
+    //   createLocalUser: async ({
+    //     email,
+    //     name,
+    //     role,
+    //     organizationId,
+    //   }: {
+    //     email: string;
+    //     name: string;
+    //     role: string;
+    //     organizationId: string;
+    //   }) => {
+    //     // Find or create tenant mapped to this Supabase organization
+    //     let tenant = await db.tenant.findFirst({
+    //       where: { code: `sso-${organizationId}` },
+    //     });
+    //     if (!tenant) {
+    //       tenant = await db.tenant.create({
+    //         data: {
+    //           name: `SSO Organization`,
+    //           code: `sso-${organizationId}`,
+    //           isActive: true,
+    //         },
+    //       });
+    //     }
+    //     const bcryptLib = await import("bcryptjs");
+    //     const user = await db.user.create({
+    //       data: {
+    //         email,
+    //         name,
+    //         passwordHash: await bcryptLib.default.hash(crypto.randomUUID(), 10),
+    //         role: (role as UserRole) || "VIEWER",
+    //         tenantId: tenant.id,
+    //         isActive: true,
+    //       },
+    //     });
+    //     return { id: user.id, tenantId: tenant.id };
+    //   },
+    // }),
   ];
 }
 
