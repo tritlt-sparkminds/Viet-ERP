@@ -1,24 +1,22 @@
-import { Font } from '@react-pdf/renderer'
+import { Font } from "@react-pdf/renderer";
 
-const FONT_BASE = 'https://cdn.jsdelivr.net/fontsource/fonts/roboto@latest/latin-ext'
-
-let fontsRegistered = false
+let fontsRegistered = false;
 
 export function registerFonts() {
-  if (fontsRegistered) return
-  fontsRegistered = true
+  if (fontsRegistered) return;
+  fontsRegistered = true;
 
   Font.register({
-    family: 'Roboto',
+    family: "Roboto",
     fonts: [
       {
-        src: `${FONT_BASE}/400-normal.ttf`,
+        src: "https://cdnjs.cloudflare.com/ajax/libs/ink/3.1.10/fonts/Roboto/roboto-regular-webfont.ttf",
         fontWeight: 400,
       },
       {
-        src: `${FONT_BASE}/700-normal.ttf`,
+        src: "https://cdnjs.cloudflare.com/ajax/libs/ink/3.1.10/fonts/Roboto/roboto-bold-webfont.ttf",
         fontWeight: 700,
       },
     ],
-  })
+  });
 }
