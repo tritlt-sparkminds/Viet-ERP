@@ -1,4 +1,5 @@
-import { PrismaClient } from "@prisma/client";
+// import { PrismaClient } from "@prisma/client";
+import { PrismaClient } from "../node_modules/.prisma/mrp-client";
 
 const prisma = new PrismaClient();
 
@@ -17,17 +18,28 @@ export async function seedCostOptimization() {
   console.log("Cleared existing cost optimization data");
 
   // Get references
-  const admin = await prisma.user.findFirst({ where: { email: "admin@your-domain.com" } });
+  const admin = await prisma.user.findFirst({
+    where: { email: "admin@your-domain.com" },
+  });
   if (!admin) throw new Error("Admin user not found. Run main seed first.");
 
-  const product = await prisma.product.findFirst({ where: { sku: "HERA-X8-PRO" } });
-  if (!product) throw new Error("Product HERA-X8-PRO not found. Run main seed first.");
+  const product = await prisma.product.findFirst({
+    where: { sku: "HERA-X8-PRO" },
+  });
+  if (!product)
+    throw new Error("Product HERA-X8-PRO not found. Run main seed first.");
 
   // Get existing parts
   const existingParts = await prisma.part.findMany({
     where: {
       partNumber: {
-        in: ["PRT-FC-001", "PRT-MT-001", "PRT-BAT-001", "PRT-ESC-001", "PRT-GPS-001"],
+        in: [
+          "PRT-FC-001",
+          "PRT-MT-001",
+          "PRT-BAT-001",
+          "PRT-ESC-001",
+          "PRT-GPS-001",
+        ],
       },
     },
   });
@@ -46,7 +58,9 @@ export async function seedCostOptimization() {
         status: "active",
         specs: { create: { weightKg: 0.35 } },
         costs: { create: { unitCost: 150.0 } },
-        planning: { create: { minStockLevel: 5, reorderPoint: 10, safetyStock: 3 } },
+        planning: {
+          create: { minStockLevel: 5, reorderPoint: 10, safetyStock: 3 },
+        },
       },
     }),
     prisma.part.create({
@@ -60,7 +74,9 @@ export async function seedCostOptimization() {
         status: "active",
         specs: { create: { weightKg: 1.2 } },
         costs: { create: { unitCost: 120.0 } },
-        planning: { create: { minStockLevel: 10, reorderPoint: 20, safetyStock: 5 } },
+        planning: {
+          create: { minStockLevel: 10, reorderPoint: 20, safetyStock: 5 },
+        },
       },
     }),
     prisma.part.create({
@@ -73,7 +89,9 @@ export async function seedCostOptimization() {
         status: "active",
         specs: { create: { weightKg: 0.005 } },
         costs: { create: { unitCost: 18.0 } },
-        planning: { create: { minStockLevel: 20, reorderPoint: 50, safetyStock: 10 } },
+        planning: {
+          create: { minStockLevel: 20, reorderPoint: 50, safetyStock: 10 },
+        },
       },
     }),
     prisma.part.create({
@@ -86,7 +104,9 @@ export async function seedCostOptimization() {
         status: "active",
         specs: { create: { weightKg: 0.002 } },
         costs: { create: { unitCost: 12.0 } },
-        planning: { create: { minStockLevel: 20, reorderPoint: 50, safetyStock: 10 } },
+        planning: {
+          create: { minStockLevel: 20, reorderPoint: 50, safetyStock: 10 },
+        },
       },
     }),
     prisma.part.create({
@@ -99,7 +119,9 @@ export async function seedCostOptimization() {
         status: "active",
         specs: { create: { weightKg: 0.002 } },
         costs: { create: { unitCost: 8.0 } },
-        planning: { create: { minStockLevel: 20, reorderPoint: 50, safetyStock: 10 } },
+        planning: {
+          create: { minStockLevel: 20, reorderPoint: 50, safetyStock: 10 },
+        },
       },
     }),
     prisma.part.create({
@@ -112,7 +134,9 @@ export async function seedCostOptimization() {
         status: "active",
         specs: { create: { weightKg: 0.03 } },
         costs: { create: { unitCost: 12.0 } },
-        planning: { create: { minStockLevel: 40, reorderPoint: 80, safetyStock: 20 } },
+        planning: {
+          create: { minStockLevel: 40, reorderPoint: 80, safetyStock: 20 },
+        },
       },
     }),
     prisma.part.create({
@@ -125,7 +149,9 @@ export async function seedCostOptimization() {
         status: "active",
         specs: { create: { weightKg: 0.15 } },
         costs: { create: { unitCost: 25.0 } },
-        planning: { create: { minStockLevel: 15, reorderPoint: 30, safetyStock: 5 } },
+        planning: {
+          create: { minStockLevel: 15, reorderPoint: 30, safetyStock: 5 },
+        },
       },
     }),
     prisma.part.create({
@@ -138,7 +164,9 @@ export async function seedCostOptimization() {
         status: "active",
         specs: { create: { weightKg: 0.01 } },
         costs: { create: { unitCost: 45.0 } },
-        planning: { create: { minStockLevel: 10, reorderPoint: 20, safetyStock: 5 } },
+        planning: {
+          create: { minStockLevel: 10, reorderPoint: 20, safetyStock: 5 },
+        },
       },
     }),
     prisma.part.create({
@@ -151,7 +179,9 @@ export async function seedCostOptimization() {
         status: "active",
         specs: { create: { weightKg: 0.02 } },
         costs: { create: { unitCost: 65.0 } },
-        planning: { create: { minStockLevel: 10, reorderPoint: 20, safetyStock: 5 } },
+        planning: {
+          create: { minStockLevel: 10, reorderPoint: 20, safetyStock: 5 },
+        },
       },
     }),
     prisma.part.create({
@@ -164,7 +194,9 @@ export async function seedCostOptimization() {
         status: "active",
         specs: { create: { weightKg: 0.05 } },
         costs: { create: { unitCost: 15.0 } },
-        planning: { create: { minStockLevel: 20, reorderPoint: 40, safetyStock: 10 } },
+        planning: {
+          create: { minStockLevel: 20, reorderPoint: 40, safetyStock: 10 },
+        },
       },
     }),
   ]);
@@ -180,26 +212,183 @@ export async function seedCostOptimization() {
   // PART AUTONOMY STATUS
   // ─────────────────────────────────────────────────────────────────────────
   const autonomyData = [
-    { partNumber: "PRT-FC-001", status: "EVALUATE" as const, source: "BUY_SOURCE" as const, cost: 280, leadTime: 21, capability: 60, ndaa: false, itar: false, makeTarget: new Date("2027-06-30"), makeCost: 85, makeInvestment: 45000, rdProgress: 30, rdBlockers: ["SMT equipment needed", "Firmware engineer hiring"] },
-    { partNumber: "PRT-MT-001", status: "MAKE" as const, source: "MAKE_SOURCE" as const, cost: 60, leadTime: 5, capability: 100, ndaa: true, itar: false },
-    { partNumber: "PRT-BAT-001", status: "IN_DEVELOPMENT" as const, source: "BUY_SOURCE" as const, cost: 180, leadTime: 30, capability: 40, ndaa: false, itar: false, makeTarget: new Date("2027-03-31"), makeCost: 95, makeInvestment: 25000, rdProgress: 40, rdBlockers: ["Cell chemistry testing"] },
-    { partNumber: "PRT-GMB-001", status: "EVALUATE" as const, source: "BUY_SOURCE" as const, cost: 150, leadTime: 28, capability: 30, ndaa: false, itar: false, makeTarget: new Date("2027-09-30"), makeCost: 55, makeInvestment: 35000, rdProgress: 10 },
-    { partNumber: "PRT-FRM-001", status: "MAKE" as const, source: "MAKE_SOURCE" as const, cost: 120, leadTime: 7, capability: 100, ndaa: true, itar: false },
-    { partNumber: "PRT-ESC-001", status: "IN_DEVELOPMENT" as const, source: "BUY_SOURCE" as const, cost: 25, leadTime: 14, capability: 85, ndaa: false, itar: false, makeTarget: new Date("2026-09-30"), makeCost: 10, makeInvestment: 15000, rdProgress: 85, rdBlockers: [] },
-    { partNumber: "PRT-GPS-001", status: "EVALUATE" as const, source: "BUY_SOURCE" as const, cost: 80, leadTime: 21, capability: 0, ndaa: false, itar: false },
-    { partNumber: "PRT-SNS-001", status: "BUY_STRATEGIC" as const, source: "BUY_SOURCE" as const, cost: 18, leadTime: 14, capability: 0, ndaa: true, itar: false },
-    { partNumber: "PRT-SNS-002", status: "BUY_STRATEGIC" as const, source: "BUY_SOURCE" as const, cost: 12, leadTime: 14, capability: 0, ndaa: true, itar: false },
-    { partNumber: "PRT-SNS-003", status: "BUY_STRATEGIC" as const, source: "BUY_SOURCE" as const, cost: 8, leadTime: 14, capability: 0, ndaa: true, itar: false },
-    { partNumber: "PRT-PRP-001", status: "MAKE" as const, source: "MAKE_SOURCE" as const, cost: 12, leadTime: 3, capability: 100, ndaa: true, itar: false },
-    { partNumber: "PRT-WIR-001", status: "EVALUATE" as const, source: "BUY_SOURCE" as const, cost: 25, leadTime: 7, capability: 50, ndaa: true, itar: false },
-    { partNumber: "PRT-RCV-001", status: "BUY_STRATEGIC" as const, source: "BUY_SOURCE" as const, cost: 45, leadTime: 21, capability: 0, ndaa: true, itar: false },
-    { partNumber: "PRT-VTX-001", status: "BUY_STRATEGIC" as const, source: "BUY_SOURCE" as const, cost: 65, leadTime: 21, capability: 0, ndaa: true, itar: false },
-    { partNumber: "PRT-LED-001", status: "MAKE" as const, source: "MAKE_SOURCE" as const, cost: 15, leadTime: 2, capability: 100, ndaa: true, itar: false },
+    {
+      partNumber: "PRT-FC-001",
+      status: "EVALUATE" as const,
+      source: "BUY_SOURCE" as const,
+      cost: 280,
+      leadTime: 21,
+      capability: 60,
+      ndaa: false,
+      itar: false,
+      makeTarget: new Date("2027-06-30"),
+      makeCost: 85,
+      makeInvestment: 45000,
+      rdProgress: 30,
+      rdBlockers: ["SMT equipment needed", "Firmware engineer hiring"],
+    },
+    {
+      partNumber: "PRT-MT-001",
+      status: "MAKE" as const,
+      source: "MAKE_SOURCE" as const,
+      cost: 60,
+      leadTime: 5,
+      capability: 100,
+      ndaa: true,
+      itar: false,
+    },
+    {
+      partNumber: "PRT-BAT-001",
+      status: "IN_DEVELOPMENT" as const,
+      source: "BUY_SOURCE" as const,
+      cost: 180,
+      leadTime: 30,
+      capability: 40,
+      ndaa: false,
+      itar: false,
+      makeTarget: new Date("2027-03-31"),
+      makeCost: 95,
+      makeInvestment: 25000,
+      rdProgress: 40,
+      rdBlockers: ["Cell chemistry testing"],
+    },
+    {
+      partNumber: "PRT-GMB-001",
+      status: "EVALUATE" as const,
+      source: "BUY_SOURCE" as const,
+      cost: 150,
+      leadTime: 28,
+      capability: 30,
+      ndaa: false,
+      itar: false,
+      makeTarget: new Date("2027-09-30"),
+      makeCost: 55,
+      makeInvestment: 35000,
+      rdProgress: 10,
+    },
+    {
+      partNumber: "PRT-FRM-001",
+      status: "MAKE" as const,
+      source: "MAKE_SOURCE" as const,
+      cost: 120,
+      leadTime: 7,
+      capability: 100,
+      ndaa: true,
+      itar: false,
+    },
+    {
+      partNumber: "PRT-ESC-001",
+      status: "IN_DEVELOPMENT" as const,
+      source: "BUY_SOURCE" as const,
+      cost: 25,
+      leadTime: 14,
+      capability: 85,
+      ndaa: false,
+      itar: false,
+      makeTarget: new Date("2026-09-30"),
+      makeCost: 10,
+      makeInvestment: 15000,
+      rdProgress: 85,
+      rdBlockers: [],
+    },
+    {
+      partNumber: "PRT-GPS-001",
+      status: "EVALUATE" as const,
+      source: "BUY_SOURCE" as const,
+      cost: 80,
+      leadTime: 21,
+      capability: 0,
+      ndaa: false,
+      itar: false,
+    },
+    {
+      partNumber: "PRT-SNS-001",
+      status: "BUY_STRATEGIC" as const,
+      source: "BUY_SOURCE" as const,
+      cost: 18,
+      leadTime: 14,
+      capability: 0,
+      ndaa: true,
+      itar: false,
+    },
+    {
+      partNumber: "PRT-SNS-002",
+      status: "BUY_STRATEGIC" as const,
+      source: "BUY_SOURCE" as const,
+      cost: 12,
+      leadTime: 14,
+      capability: 0,
+      ndaa: true,
+      itar: false,
+    },
+    {
+      partNumber: "PRT-SNS-003",
+      status: "BUY_STRATEGIC" as const,
+      source: "BUY_SOURCE" as const,
+      cost: 8,
+      leadTime: 14,
+      capability: 0,
+      ndaa: true,
+      itar: false,
+    },
+    {
+      partNumber: "PRT-PRP-001",
+      status: "MAKE" as const,
+      source: "MAKE_SOURCE" as const,
+      cost: 12,
+      leadTime: 3,
+      capability: 100,
+      ndaa: true,
+      itar: false,
+    },
+    {
+      partNumber: "PRT-WIR-001",
+      status: "EVALUATE" as const,
+      source: "BUY_SOURCE" as const,
+      cost: 25,
+      leadTime: 7,
+      capability: 50,
+      ndaa: true,
+      itar: false,
+    },
+    {
+      partNumber: "PRT-RCV-001",
+      status: "BUY_STRATEGIC" as const,
+      source: "BUY_SOURCE" as const,
+      cost: 45,
+      leadTime: 21,
+      capability: 0,
+      ndaa: true,
+      itar: false,
+    },
+    {
+      partNumber: "PRT-VTX-001",
+      status: "BUY_STRATEGIC" as const,
+      source: "BUY_SOURCE" as const,
+      cost: 65,
+      leadTime: 21,
+      capability: 0,
+      ndaa: true,
+      itar: false,
+    },
+    {
+      partNumber: "PRT-LED-001",
+      status: "MAKE" as const,
+      source: "MAKE_SOURCE" as const,
+      cost: 15,
+      leadTime: 2,
+      capability: 100,
+      ndaa: true,
+      itar: false,
+    },
   ];
 
   for (const a of autonomyData) {
     const part = partMap.get(a.partNumber);
-    if (!part) { console.warn(`Part ${a.partNumber} not found, skipping autonomy`); continue; }
+    if (!part) {
+      console.warn(`Part ${a.partNumber} not found, skipping autonomy`);
+      continue;
+    }
 
     await prisma.partAutonomyStatus.create({
       data: {
@@ -236,12 +425,20 @@ export async function seedCostOptimization() {
         buyPrice: 280,
         buyMOQ: 50,
         buyLeadTimeDays: 21,
-        buyRisks: ["Single source dependency", "NDAA non-compliant", "Price volatility"],
+        buyRisks: [
+          "Single source dependency",
+          "NDAA non-compliant",
+          "Price volatility",
+        ],
         makeCostEstimate: 85,
         makeInvestmentRequired: 45000,
         makeLeadTimeDays: 5,
         makeTimelineMonths: 12,
-        makeCapabilityGapsJson: JSON.stringify(["SMT assembly line", "Firmware development", "EMC testing equipment"]),
+        makeCapabilityGapsJson: JSON.stringify([
+          "SMT assembly line",
+          "Firmware development",
+          "EMC testing equipment",
+        ]),
         savingsPerUnit: 195,
         annualVolumeEstimate: 500,
         annualSavings: 97500,
@@ -253,8 +450,13 @@ export async function seedCostOptimization() {
         strategicScore: 9.0,
         overallScore: 8.6,
         recommendation: "STRONG_MAKE",
-        recommendationRationale: "Excellent ROI with 6-month payback. Strategic alignment with NDAA compliance and autonomy goals.",
-        conditions: ["Hire firmware engineer", "Procure SMT equipment", "Complete EMC certification"],
+        recommendationRationale:
+          "Excellent ROI with 6-month payback. Strategic alignment with NDAA compliance and autonomy goals.",
+        conditions: [
+          "Hire firmware engineer",
+          "Procure SMT equipment",
+          "Complete EMC certification",
+        ],
         decision: "DECIDE_MAKE",
         decisionDate: new Date("2026-01-15"),
         status: "ANALYSIS_DECIDED",
@@ -282,7 +484,8 @@ export async function seedCostOptimization() {
         strategicScore: 7.8,
         overallScore: 8.1,
         recommendation: "STRONG_MAKE",
-        recommendationRationale: "Strong financial case with existing SMT capabilities. 85% R&D complete.",
+        recommendationRationale:
+          "Strong financial case with existing SMT capabilities. 85% R&D complete.",
         conditions: ["Complete firmware validation", "Thermal testing"],
         decision: "DECIDE_MAKE",
         decisionDate: new Date("2025-11-01"),
@@ -299,7 +502,11 @@ export async function seedCostOptimization() {
         makeInvestmentRequired: 80000,
         makeLeadTimeDays: 10,
         makeTimelineMonths: 18,
-        makeCapabilityGapsJson: JSON.stringify(["RF design expertise", "GNSS firmware", "Antenna design"]),
+        makeCapabilityGapsJson: JSON.stringify([
+          "RF design expertise",
+          "GNSS firmware",
+          "Antenna design",
+        ]),
         savingsPerUnit: -40,
         annualVolumeEstimate: 500,
         annualSavings: -20000,
@@ -311,7 +518,8 @@ export async function seedCostOptimization() {
         strategicScore: 4.2,
         overallScore: 2.6,
         recommendation: "STRONG_BUY",
-        recommendationRationale: "Making GPS modules in-house is not cost-effective. Consider substitute with NDAA-compliant supplier instead.",
+        recommendationRationale:
+          "Making GPS modules in-house is not cost-effective. Consider substitute with NDAA-compliant supplier instead.",
         conditions: ["Evaluate Quectel LC29H as NDAA-compliant substitute"],
         decision: "DECIDE_BUY",
         decisionDate: new Date("2026-02-01"),
@@ -461,7 +669,8 @@ export async function seedCostOptimization() {
         progressPercent: 85,
         riskLevel: "MEDIUM",
         riskNotes: "Firmware thermal management needs validation",
-        notes: "85% R&D complete. Pilot batch of 50 units produced successfully.",
+        notes:
+          "85% R&D complete. Pilot batch of 50 units produced successfully.",
         ownerId: admin.id,
       },
       {
@@ -482,7 +691,8 @@ export async function seedCostOptimization() {
         status: "IN_PROGRESS_ACTION",
         progressPercent: 40,
         riskLevel: "HIGH",
-        riskNotes: "Battery cell chemistry testing ongoing. Safety certification required.",
+        riskNotes:
+          "Battery cell chemistry testing ongoing. Safety certification required.",
         notes: "Cell sourcing from CATL confirmed. BMS design 60% complete.",
         ownerId: admin.id,
       },
@@ -505,7 +715,8 @@ export async function seedCostOptimization() {
         progressPercent: 60,
         riskLevel: "MEDIUM",
         riskNotes: "Compatibility testing with existing firmware needed",
-        notes: "Sample received. Position accuracy within spec. Integration testing in progress.",
+        notes:
+          "Sample received. Position accuracy within spec. Integration testing in progress.",
         ownerId: admin.id,
       },
     ],
@@ -562,7 +773,8 @@ export async function seedCostOptimization() {
         status: "IDEA",
         progressPercent: 0,
         riskLevel: "HIGH",
-        riskNotes: "Complex mechanical design. Requires precision CNC capability.",
+        riskNotes:
+          "Complex mechanical design. Requires precision CNC capability.",
         notes: "Feasibility study pending. Need to evaluate CNC partnership.",
         ownerId: admin.id,
       },
@@ -663,7 +875,8 @@ export async function seedCostOptimization() {
         actionId: action1_3.id,
         source: "PROCESS_IMPROVEMENT",
         partId: frmPart.id,
-        description: "Frame carbon optimization - Q1/Q2 waste reduction savings",
+        description:
+          "Frame carbon optimization - Q1/Q2 waste reduction savings",
         savingsPerUnit: 15,
         unitsAffected: 450,
         totalSavings: 6750,
@@ -677,7 +890,8 @@ export async function seedCostOptimization() {
         actionId: null,
         source: "SAVINGS_MAKE_VS_BUY",
         partId: escPart.id,
-        description: "ESC pilot batch - 400 units produced in-house at $10 vs $25 buy",
+        description:
+          "ESC pilot batch - 400 units produced in-house at $10 vs $25 buy",
         savingsPerUnit: 15,
         unitsAffected: 400,
         totalSavings: 6000,

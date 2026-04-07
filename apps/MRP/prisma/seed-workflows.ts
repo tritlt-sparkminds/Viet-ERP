@@ -4,8 +4,13 @@
  * Or integrate into main seed file
  */
 
-import { PrismaClient, WorkflowEntityType, WorkflowStepType, Prisma } from '@prisma/client';
-
+// import { PrismaClient, WorkflowEntityType, WorkflowStepType, Prisma } from '@prisma/client';
+import {
+  PrismaClient,
+  WorkflowEntityType,
+  WorkflowStepType,
+  Prisma,
+} from "../node_modules/.prisma/mrp-client";
 const prisma = new PrismaClient();
 
 interface WorkflowStepSeed {
@@ -33,30 +38,31 @@ interface WorkflowSeed {
 
 const defaultWorkflows: WorkflowSeed[] = [
   {
-    name: 'Purchase Order Approval',
-    code: 'PO_APPROVAL',
-    description: 'Standard approval workflow for purchase orders based on amount thresholds',
-    entityType: 'PURCHASE_ORDER' as WorkflowEntityType,
+    name: "Purchase Order Approval",
+    code: "PO_APPROVAL",
+    description:
+      "Standard approval workflow for purchase orders based on amount thresholds",
+    entityType: "PURCHASE_ORDER" as WorkflowEntityType,
     defaultSlaHours: 48,
     escalationEnabled: true,
     triggerConditions: { amount_gt: 0 },
     steps: [
       {
         stepNumber: 1,
-        name: 'Manager Approval',
-        type: 'APPROVAL' as WorkflowStepType,
-        approverRole: 'manager',
+        name: "Manager Approval",
+        type: "APPROVAL" as WorkflowStepType,
+        approverRole: "manager",
         slaHours: 24,
         autoEscalate: true,
-        escalateTo: 'director',
+        escalateTo: "director",
         isRequired: true,
         conditions: { amount_gt: 0 },
       },
       {
         stepNumber: 2,
-        name: 'Director Approval',
-        type: 'APPROVAL' as WorkflowStepType,
-        approverRole: 'director',
+        name: "Director Approval",
+        type: "APPROVAL" as WorkflowStepType,
+        approverRole: "director",
         slaHours: 24,
         autoEscalate: false,
         isRequired: true,
@@ -64,9 +70,9 @@ const defaultWorkflows: WorkflowSeed[] = [
       },
       {
         stepNumber: 3,
-        name: 'Finance Review',
-        type: 'REVIEW' as WorkflowStepType,
-        approverRole: 'finance',
+        name: "Finance Review",
+        type: "REVIEW" as WorkflowStepType,
+        approverRole: "finance",
         slaHours: 24,
         isRequired: true,
         conditions: { amount_gt: 50000 },
@@ -74,131 +80,131 @@ const defaultWorkflows: WorkflowSeed[] = [
     ],
   },
   {
-    name: 'NCR Review',
-    code: 'NCR_REVIEW',
-    description: 'Non-Conformance Report review and disposition workflow',
-    entityType: 'NCR' as WorkflowEntityType,
+    name: "NCR Review",
+    code: "NCR_REVIEW",
+    description: "Non-Conformance Report review and disposition workflow",
+    entityType: "NCR" as WorkflowEntityType,
     defaultSlaHours: 72,
     escalationEnabled: true,
     triggerConditions: null,
     steps: [
       {
         stepNumber: 1,
-        name: 'QA Review',
-        type: 'REVIEW' as WorkflowStepType,
-        approverRole: 'qa',
+        name: "QA Review",
+        type: "REVIEW" as WorkflowStepType,
+        approverRole: "qa",
         slaHours: 24,
         autoEscalate: true,
-        escalateTo: 'qa_manager',
+        escalateTo: "qa_manager",
         isRequired: true,
       },
       {
         stepNumber: 2,
-        name: 'Engineering Review',
-        type: 'REVIEW' as WorkflowStepType,
-        approverRole: 'engineering',
+        name: "Engineering Review",
+        type: "REVIEW" as WorkflowStepType,
+        approverRole: "engineering",
         slaHours: 24,
         isRequired: true,
       },
       {
         stepNumber: 3,
-        name: 'Disposition Approval',
-        type: 'APPROVAL' as WorkflowStepType,
-        approverRole: 'qa_manager',
+        name: "Disposition Approval",
+        type: "APPROVAL" as WorkflowStepType,
+        approverRole: "qa_manager",
         slaHours: 24,
         isRequired: true,
       },
     ],
   },
   {
-    name: 'CAPA Approval',
-    code: 'CAPA_APPROVAL',
-    description: 'Corrective and Preventive Action approval workflow',
-    entityType: 'CAPA' as WorkflowEntityType,
+    name: "CAPA Approval",
+    code: "CAPA_APPROVAL",
+    description: "Corrective and Preventive Action approval workflow",
+    entityType: "CAPA" as WorkflowEntityType,
     defaultSlaHours: 120,
     escalationEnabled: true,
     triggerConditions: null,
     steps: [
       {
         stepNumber: 1,
-        name: 'Root Cause Review',
-        type: 'REVIEW' as WorkflowStepType,
-        approverRole: 'qa',
+        name: "Root Cause Review",
+        type: "REVIEW" as WorkflowStepType,
+        approverRole: "qa",
         slaHours: 48,
         isRequired: true,
       },
       {
         stepNumber: 2,
-        name: 'Action Plan Approval',
-        type: 'APPROVAL' as WorkflowStepType,
-        approverRole: 'qa_manager',
+        name: "Action Plan Approval",
+        type: "APPROVAL" as WorkflowStepType,
+        approverRole: "qa_manager",
         slaHours: 24,
         autoEscalate: true,
-        escalateTo: 'operations_director',
+        escalateTo: "operations_director",
         isRequired: true,
       },
       {
         stepNumber: 3,
-        name: 'Effectiveness Verification',
-        type: 'APPROVAL' as WorkflowStepType,
-        approverRole: 'qa_manager',
+        name: "Effectiveness Verification",
+        type: "APPROVAL" as WorkflowStepType,
+        approverRole: "qa_manager",
         slaHours: 48,
         isRequired: true,
       },
     ],
   },
   {
-    name: 'Work Order Release',
-    code: 'WO_RELEASE',
-    description: 'Work order release and authorization workflow',
-    entityType: 'WORK_ORDER' as WorkflowEntityType,
+    name: "Work Order Release",
+    code: "WO_RELEASE",
+    description: "Work order release and authorization workflow",
+    entityType: "WORK_ORDER" as WorkflowEntityType,
     defaultSlaHours: 24,
     escalationEnabled: true,
     triggerConditions: null,
     steps: [
       {
         stepNumber: 1,
-        name: 'Material Check',
-        type: 'REVIEW' as WorkflowStepType,
-        approverRole: 'warehouse',
+        name: "Material Check",
+        type: "REVIEW" as WorkflowStepType,
+        approverRole: "warehouse",
         slaHours: 8,
         isRequired: true,
       },
       {
         stepNumber: 2,
-        name: 'Production Approval',
-        type: 'APPROVAL' as WorkflowStepType,
-        approverRole: 'production_manager',
+        name: "Production Approval",
+        type: "APPROVAL" as WorkflowStepType,
+        approverRole: "production_manager",
         slaHours: 8,
         autoEscalate: true,
-        escalateTo: 'operations_director',
+        escalateTo: "operations_director",
         isRequired: true,
       },
     ],
   },
   {
-    name: 'Sales Order Approval',
-    code: 'SO_APPROVAL',
-    description: 'Sales order credit and discount approval workflow',
-    entityType: 'SALES_ORDER' as WorkflowEntityType,
+    name: "Sales Order Approval",
+    code: "SO_APPROVAL",
+    description: "Sales order credit and discount approval workflow",
+    entityType: "SALES_ORDER" as WorkflowEntityType,
     defaultSlaHours: 24,
     escalationEnabled: true,
     triggerConditions: { discount_gt: 10 },
     steps: [
       {
         stepNumber: 1,
-        name: 'Sales Manager Approval',
-        type: 'APPROVAL' as WorkflowStepType,
-        approverRole: 'sales_manager',
+        name: "Sales Manager Approval",
+        type: "APPROVAL" as WorkflowStepType,
+        approverRole: "sales_manager",
         slaHours: 8,
         isRequired: true,
         conditions: { discount_gt: 10 },
       },
       {
         stepNumber: 2,
-        name: 'Credit Check',
-        type: 'REVIEW' as WorkflowStepType,
-        approverRole: 'finance',
+        name: "Credit Check",
+        type: "REVIEW" as WorkflowStepType,
+        approverRole: "finance",
         slaHours: 8,
         isRequired: true,
         conditions: { amount_gt: 50000 },
@@ -206,27 +212,27 @@ const defaultWorkflows: WorkflowSeed[] = [
     ],
   },
   {
-    name: 'Inventory Adjustment',
-    code: 'INV_ADJUSTMENT',
-    description: 'Inventory adjustment approval workflow',
-    entityType: 'INVENTORY_ADJUSTMENT' as WorkflowEntityType,
+    name: "Inventory Adjustment",
+    code: "INV_ADJUSTMENT",
+    description: "Inventory adjustment approval workflow",
+    entityType: "INVENTORY_ADJUSTMENT" as WorkflowEntityType,
     defaultSlaHours: 48,
     escalationEnabled: true,
     triggerConditions: { value_gt: 1000 },
     steps: [
       {
         stepNumber: 1,
-        name: 'Warehouse Manager Approval',
-        type: 'APPROVAL' as WorkflowStepType,
-        approverRole: 'warehouse_manager',
+        name: "Warehouse Manager Approval",
+        type: "APPROVAL" as WorkflowStepType,
+        approverRole: "warehouse_manager",
         slaHours: 24,
         isRequired: true,
       },
       {
         stepNumber: 2,
-        name: 'Finance Review',
-        type: 'REVIEW' as WorkflowStepType,
-        approverRole: 'finance',
+        name: "Finance Review",
+        type: "REVIEW" as WorkflowStepType,
+        approverRole: "finance",
         slaHours: 24,
         isRequired: true,
         conditions: { value_gt: 10000 },
@@ -234,43 +240,43 @@ const defaultWorkflows: WorkflowSeed[] = [
     ],
   },
   {
-    name: 'Engineering Change',
-    code: 'ECO_APPROVAL',
-    description: 'Engineering Change Order approval workflow',
-    entityType: 'ENGINEERING_CHANGE' as WorkflowEntityType,
+    name: "Engineering Change",
+    code: "ECO_APPROVAL",
+    description: "Engineering Change Order approval workflow",
+    entityType: "ENGINEERING_CHANGE" as WorkflowEntityType,
     defaultSlaHours: 168, // 1 week
     escalationEnabled: true,
     triggerConditions: null,
     steps: [
       {
         stepNumber: 1,
-        name: 'Engineering Review',
-        type: 'REVIEW' as WorkflowStepType,
-        approverRole: 'engineering_manager',
+        name: "Engineering Review",
+        type: "REVIEW" as WorkflowStepType,
+        approverRole: "engineering_manager",
         slaHours: 48,
         isRequired: true,
       },
       {
         stepNumber: 2,
-        name: 'Production Impact Review',
-        type: 'REVIEW' as WorkflowStepType,
-        approverRole: 'production_manager',
+        name: "Production Impact Review",
+        type: "REVIEW" as WorkflowStepType,
+        approverRole: "production_manager",
         slaHours: 24,
         isRequired: true,
       },
       {
         stepNumber: 3,
-        name: 'Quality Review',
-        type: 'REVIEW' as WorkflowStepType,
-        approverRole: 'qa_manager',
+        name: "Quality Review",
+        type: "REVIEW" as WorkflowStepType,
+        approverRole: "qa_manager",
         slaHours: 24,
         isRequired: true,
       },
       {
         stepNumber: 4,
-        name: 'Final Approval',
-        type: 'APPROVAL' as WorkflowStepType,
-        approverRole: 'operations_director',
+        name: "Final Approval",
+        type: "APPROVAL" as WorkflowStepType,
+        approverRole: "operations_director",
         slaHours: 48,
         isRequired: true,
       },
@@ -279,7 +285,7 @@ const defaultWorkflows: WorkflowSeed[] = [
 ];
 
 async function seedWorkflows() {
-  console.log('Seeding default workflow templates...');
+  console.log("Seeding default workflow templates...");
 
   for (const workflowData of defaultWorkflows) {
     const { steps, ...workflow } = workflowData;
@@ -303,9 +309,10 @@ async function seedWorkflows() {
         entityType: workflow.entityType,
         defaultSlaHours: workflow.defaultSlaHours,
         escalationEnabled: workflow.escalationEnabled,
-        triggerConditions: workflow.triggerConditions === null
-          ? Prisma.JsonNull
-          : (workflow.triggerConditions as Prisma.InputJsonValue),
+        triggerConditions:
+          workflow.triggerConditions === null
+            ? Prisma.JsonNull
+            : (workflow.triggerConditions as Prisma.InputJsonValue),
         steps: {
           create: steps.map((step) => ({
             stepNumber: step.stepNumber,
@@ -327,16 +334,18 @@ async function seedWorkflows() {
       },
     });
 
-    console.log(`Created workflow: ${created.name} (${created.code}) with ${created.steps.length} steps`);
+    console.log(
+      `Created workflow: ${created.name} (${created.code}) with ${created.steps.length} steps`,
+    );
   }
 
-  console.log('Workflow seeding complete!');
+  console.log("Workflow seeding complete!");
 }
 
 // Run if called directly
 seedWorkflows()
   .catch((e) => {
-    console.error('Error seeding workflows:', e);
+    console.error("Error seeding workflows:", e);
     process.exit(1);
   })
   .finally(async () => {

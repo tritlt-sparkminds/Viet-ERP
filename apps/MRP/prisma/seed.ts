@@ -1,4 +1,5 @@
-import { PrismaClient } from "@prisma/client";
+// import { PrismaClient } from "@prisma/client";
+import { PrismaClient } from "../node_modules/.prisma/mrp-client";
 import bcrypt from "bcryptjs";
 import { seedCostOptimization } from "./seed-cost-optimization";
 
@@ -56,15 +57,16 @@ async function main() {
   // DEMO USER ISOLATION (Gate 5.1 requirement)
   // Production mode MUST NOT create demo users
   // =============================================================================
-  const SEED_MODE = process.env.SEED_MODE || 'testbed';
-  const IS_PRODUCTION = SEED_MODE === 'production' || process.env.NODE_ENV === 'production';
+  const SEED_MODE = process.env.SEED_MODE || "testbed";
+  const IS_PRODUCTION =
+    SEED_MODE === "production" || process.env.NODE_ENV === "production";
 
   if (IS_PRODUCTION) {
-    console.log('⚠️  PRODUCTION MODE: Demo users DISABLED');
-    console.log('   SEED_MODE:', SEED_MODE);
-    console.log('   NODE_ENV:', process.env.NODE_ENV);
+    console.log("⚠️  PRODUCTION MODE: Demo users DISABLED");
+    console.log("   SEED_MODE:", SEED_MODE);
+    console.log("   NODE_ENV:", process.env.NODE_ENV);
   } else {
-    console.log('🧪 TESTBED MODE: Creating demo users...');
+    console.log("🧪 TESTBED MODE: Creating demo users...");
 
     // Create demo user for customer trials
     const demoPassword = "DemoMRP@2026!";
@@ -72,7 +74,7 @@ async function main() {
     const hashedDemoPassword = await bcrypt.hash(demoPassword, 12);
     await prisma.user.create({
       data: {
-        email: "demo@your-domain.com",
+        email: "  ",
         name: "Demo User",
         password: hashedDemoPassword,
         role: "admin", // Full access for demo
@@ -84,10 +86,30 @@ async function main() {
     // Create role-based demo users for demo mode role testing
     console.log("Creating role-based demo users...");
     const demoRoleUsers = [
-      { email: "admin@demo.your-domain.com", name: "Demo Admin", password: "Admin@Demo2026!", role: "admin" },
-      { email: "manager@demo.your-domain.com", name: "Demo Manager", password: "Manager@Demo2026!", role: "manager" },
-      { email: "operator@demo.your-domain.com", name: "Demo Operator", password: "Operator@Demo2026!", role: "operator" },
-      { email: "viewer@demo.your-domain.com", name: "Demo Viewer", password: "Viewer@Demo2026!", role: "viewer" },
+      {
+        email: "admin@demo.your-domain.com",
+        name: "Demo Admin",
+        password: "Admin@Demo2026!",
+        role: "admin",
+      },
+      {
+        email: "manager@demo.your-domain.com",
+        name: "Demo Manager",
+        password: "Manager@Demo2026!",
+        role: "manager",
+      },
+      {
+        email: "operator@demo.your-domain.com",
+        name: "Demo Operator",
+        password: "Operator@Demo2026!",
+        role: "operator",
+      },
+      {
+        email: "viewer@demo.your-domain.com",
+        name: "Demo Viewer",
+        password: "Viewer@Demo2026!",
+        role: "viewer",
+      },
     ];
     for (const user of demoRoleUsers) {
       const hashedPwd = await bcrypt.hash(user.password, 12);
@@ -788,7 +810,9 @@ async function main() {
         status: "active",
         specs: { create: { weightKg: 0.82 } },
         costs: { create: { unitCost: 389.0 } },
-        planning: { create: { minStockLevel: 20, reorderPoint: 40, safetyStock: 10 } },
+        planning: {
+          create: { minStockLevel: 20, reorderPoint: 40, safetyStock: 10 },
+        },
       },
     }),
     prisma.part.create({
@@ -802,7 +826,9 @@ async function main() {
         status: "active",
         specs: { create: { weightKg: 0.12 } },
         costs: { create: { unitCost: 275.0 } },
-        planning: { create: { minStockLevel: 20, reorderPoint: 40, safetyStock: 10 } },
+        planning: {
+          create: { minStockLevel: 20, reorderPoint: 40, safetyStock: 10 },
+        },
       },
     }),
     prisma.part.create({
@@ -816,7 +842,9 @@ async function main() {
         status: "active",
         specs: { create: { weightKg: 0.15 } },
         costs: { create: { unitCost: 185.0 } },
-        planning: { create: { minStockLevel: 20, reorderPoint: 50, safetyStock: 10 } },
+        planning: {
+          create: { minStockLevel: 20, reorderPoint: 50, safetyStock: 10 },
+        },
       },
     }),
     prisma.part.create({
@@ -830,7 +858,9 @@ async function main() {
         specs: { create: { weightKg: 0.15 } },
         status: "active",
         costs: { create: { unitCost: 185.0 } },
-        planning: { create: { minStockLevel: 20, reorderPoint: 50, safetyStock: 10 } },
+        planning: {
+          create: { minStockLevel: 20, reorderPoint: 50, safetyStock: 10 },
+        },
       },
     }),
     // Power parts
@@ -845,7 +875,9 @@ async function main() {
         specs: { create: { weightKg: 2.8 } },
         status: "active",
         costs: { create: { unitCost: 899.0 } },
-        planning: { create: { minStockLevel: 15, reorderPoint: 30, safetyStock: 5 } }, // shelfLife removed/moved? Assuming removed for now or put in simple creation if exists
+        planning: {
+          create: { minStockLevel: 15, reorderPoint: 30, safetyStock: 5 },
+        }, // shelfLife removed/moved? Assuming removed for now or put in simple creation if exists
       },
     }),
     prisma.part.create({
@@ -859,7 +891,9 @@ async function main() {
         specs: { create: { weightKg: 0.08 } },
         status: "active",
         costs: { create: { unitCost: 145.0 } },
-        planning: { create: { minStockLevel: 10, reorderPoint: 20, safetyStock: 5 } },
+        planning: {
+          create: { minStockLevel: 10, reorderPoint: 20, safetyStock: 5 },
+        },
       },
     }),
     // AI Computing
@@ -874,7 +908,9 @@ async function main() {
         specs: { create: { weightKg: 0.06 } },
         status: "active",
         costs: { create: { unitCost: 699.0 } },
-        planning: { create: { minStockLevel: 8, reorderPoint: 15, safetyStock: 3 } },
+        planning: {
+          create: { minStockLevel: 8, reorderPoint: 15, safetyStock: 3 },
+        },
       },
     }),
     prisma.part.create({
@@ -888,7 +924,9 @@ async function main() {
         specs: { create: { weightKg: 0.12 } },
         status: "active",
         costs: { create: { unitCost: 249.0 } },
-        planning: { create: { minStockLevel: 8, reorderPoint: 15, safetyStock: 3 } },
+        planning: {
+          create: { minStockLevel: 8, reorderPoint: 15, safetyStock: 3 },
+        },
       },
     }),
     // Sensors
@@ -903,7 +941,9 @@ async function main() {
         specs: { create: { weightKg: 0.025 } },
         status: "active",
         costs: { create: { unitCost: 89.0 } },
-        planning: { create: { minStockLevel: 15, reorderPoint: 30, safetyStock: 5 } },
+        planning: {
+          create: { minStockLevel: 15, reorderPoint: 30, safetyStock: 5 },
+        },
       },
     }),
     prisma.part.create({
@@ -917,7 +957,9 @@ async function main() {
         specs: { create: { weightKg: 0.03 } },
         status: "active",
         costs: { create: { unitCost: 3995.0 } },
-        planning: { create: { minStockLevel: 5, reorderPoint: 10, safetyStock: 2 } },
+        planning: {
+          create: { minStockLevel: 5, reorderPoint: 10, safetyStock: 2 },
+        },
       },
     }),
     // Flight Controller
@@ -932,7 +974,9 @@ async function main() {
         specs: { create: { weightKg: 0.055 } },
         status: "active",
         costs: { create: { unitCost: 499.0 } },
-        planning: { create: { minStockLevel: 10, reorderPoint: 20, safetyStock: 5 } },
+        planning: {
+          create: { minStockLevel: 10, reorderPoint: 20, safetyStock: 5 },
+        },
       },
     }),
     prisma.part.create({
@@ -946,7 +990,9 @@ async function main() {
         specs: { create: { weightKg: 0.065 } },
         status: "active",
         costs: { create: { unitCost: 349.0 } },
-        planning: { create: { minStockLevel: 10, reorderPoint: 20, safetyStock: 5 } },
+        planning: {
+          create: { minStockLevel: 10, reorderPoint: 20, safetyStock: 5 },
+        },
       },
     }),
     // Airframe
@@ -961,7 +1007,9 @@ async function main() {
         specs: { create: { weightKg: 1.8 } },
         status: "active",
         costs: { create: { unitCost: 1250.0 } },
-        planning: { create: { minStockLevel: 5, reorderPoint: 10, safetyStock: 2 } },
+        planning: {
+          create: { minStockLevel: 5, reorderPoint: 10, safetyStock: 2 },
+        },
       },
     }),
     prisma.part.create({
@@ -975,7 +1023,9 @@ async function main() {
         specs: { create: { weightKg: 0.28 } },
         status: "active",
         costs: { create: { unitCost: 180.0 } },
-        planning: { create: { minStockLevel: 20, reorderPoint: 40, safetyStock: 8 } },
+        planning: {
+          create: { minStockLevel: 20, reorderPoint: 40, safetyStock: 8 },
+        },
       },
     }),
     prisma.part.create({
@@ -989,7 +1039,9 @@ async function main() {
         specs: { create: { weightKg: 0.6 } },
         status: "active",
         costs: { create: { unitCost: 450.0 } },
-        planning: { create: { minStockLevel: 10, reorderPoint: 20, safetyStock: 5 } },
+        planning: {
+          create: { minStockLevel: 10, reorderPoint: 20, safetyStock: 5 },
+        },
       },
     }),
   ]);
@@ -998,16 +1050,76 @@ async function main() {
   // Create part-supplier relationships
   await prisma.partSupplier.createMany({
     data: [
-      { partId: parts[0].id, supplierId: suppliers[0].id, unitPrice: 389.0, leadTimeDays: 14, isPreferred: true },
-      { partId: parts[1].id, supplierId: suppliers[1].id, unitPrice: 275.0, leadTimeDays: 10, isPreferred: true },
-      { partId: parts[2].id, supplierId: suppliers[0].id, unitPrice: 185.0, leadTimeDays: 14, isPreferred: true },
-      { partId: parts[3].id, supplierId: suppliers[0].id, unitPrice: 185.0, leadTimeDays: 14, isPreferred: true },
-      { partId: parts[4].id, supplierId: suppliers[2].id, unitPrice: 899.0, leadTimeDays: 7, isPreferred: true },
-      { partId: parts[6].id, supplierId: suppliers[3].id, unitPrice: 699.0, leadTimeDays: 28, isPreferred: true },
-      { partId: parts[8].id, supplierId: suppliers[4].id, unitPrice: 89.0, leadTimeDays: 30, isPreferred: true },
-      { partId: parts[9].id, supplierId: suppliers[5].id, unitPrice: 3995.0, leadTimeDays: 21, isPreferred: true },
-      { partId: parts[10].id, supplierId: suppliers[6].id, unitPrice: 499.0, leadTimeDays: 14, isPreferred: true },
-      { partId: parts[11].id, supplierId: suppliers[6].id, unitPrice: 349.0, leadTimeDays: 14, isPreferred: true },
+      {
+        partId: parts[0].id,
+        supplierId: suppliers[0].id,
+        unitPrice: 389.0,
+        leadTimeDays: 14,
+        isPreferred: true,
+      },
+      {
+        partId: parts[1].id,
+        supplierId: suppliers[1].id,
+        unitPrice: 275.0,
+        leadTimeDays: 10,
+        isPreferred: true,
+      },
+      {
+        partId: parts[2].id,
+        supplierId: suppliers[0].id,
+        unitPrice: 185.0,
+        leadTimeDays: 14,
+        isPreferred: true,
+      },
+      {
+        partId: parts[3].id,
+        supplierId: suppliers[0].id,
+        unitPrice: 185.0,
+        leadTimeDays: 14,
+        isPreferred: true,
+      },
+      {
+        partId: parts[4].id,
+        supplierId: suppliers[2].id,
+        unitPrice: 899.0,
+        leadTimeDays: 7,
+        isPreferred: true,
+      },
+      {
+        partId: parts[6].id,
+        supplierId: suppliers[3].id,
+        unitPrice: 699.0,
+        leadTimeDays: 28,
+        isPreferred: true,
+      },
+      {
+        partId: parts[8].id,
+        supplierId: suppliers[4].id,
+        unitPrice: 89.0,
+        leadTimeDays: 30,
+        isPreferred: true,
+      },
+      {
+        partId: parts[9].id,
+        supplierId: suppliers[5].id,
+        unitPrice: 3995.0,
+        leadTimeDays: 21,
+        isPreferred: true,
+      },
+      {
+        partId: parts[10].id,
+        supplierId: suppliers[6].id,
+        unitPrice: 499.0,
+        leadTimeDays: 14,
+        isPreferred: true,
+      },
+      {
+        partId: parts[11].id,
+        supplierId: suppliers[6].id,
+        unitPrice: 349.0,
+        leadTimeDays: 14,
+        isPreferred: true,
+      },
     ],
   });
   console.log("Created part-supplier relationships");
@@ -1017,7 +1129,8 @@ async function main() {
     data: {
       sku: "HERA-X8-PRO",
       name: "HERA X8 Professional Machine",
-      description: "Heavy-lift octocopter with AI capabilities for enterprise applications",
+      description:
+        "Heavy-lift octocopter with AI capabilities for enterprise applications",
       basePrice: 28500.0,
       assemblyHours: 16,
       testingHours: 8,
@@ -1041,26 +1154,139 @@ async function main() {
   await prisma.bomLine.createMany({
     data: [
       // Propulsion Module
-      { bomId: bomHeader.id, lineNumber: 1, partId: parts[0].id, quantity: 8, moduleCode: "MOD-PROP", moduleName: "Propulsion System", isCritical: true },
-      { bomId: bomHeader.id, lineNumber: 2, partId: parts[1].id, quantity: 8, moduleCode: "MOD-PROP", moduleName: "Propulsion System", isCritical: true },
-      { bomId: bomHeader.id, lineNumber: 3, partId: parts[2].id, quantity: 4, moduleCode: "MOD-PROP", moduleName: "Propulsion System" },
-      { bomId: bomHeader.id, lineNumber: 4, partId: parts[3].id, quantity: 4, moduleCode: "MOD-PROP", moduleName: "Propulsion System" },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 1,
+        partId: parts[0].id,
+        quantity: 8,
+        moduleCode: "MOD-PROP",
+        moduleName: "Propulsion System",
+        isCritical: true,
+      },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 2,
+        partId: parts[1].id,
+        quantity: 8,
+        moduleCode: "MOD-PROP",
+        moduleName: "Propulsion System",
+        isCritical: true,
+      },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 3,
+        partId: parts[2].id,
+        quantity: 4,
+        moduleCode: "MOD-PROP",
+        moduleName: "Propulsion System",
+      },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 4,
+        partId: parts[3].id,
+        quantity: 4,
+        moduleCode: "MOD-PROP",
+        moduleName: "Propulsion System",
+      },
       // Power Module
-      { bomId: bomHeader.id, lineNumber: 5, partId: parts[4].id, quantity: 2, moduleCode: "MOD-PWR", moduleName: "Power System", isCritical: true },
-      { bomId: bomHeader.id, lineNumber: 6, partId: parts[5].id, quantity: 1, moduleCode: "MOD-PWR", moduleName: "Power System" },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 5,
+        partId: parts[4].id,
+        quantity: 2,
+        moduleCode: "MOD-PWR",
+        moduleName: "Power System",
+        isCritical: true,
+      },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 6,
+        partId: parts[5].id,
+        quantity: 1,
+        moduleCode: "MOD-PWR",
+        moduleName: "Power System",
+      },
       // AI Module
-      { bomId: bomHeader.id, lineNumber: 7, partId: parts[6].id, quantity: 1, moduleCode: "MOD-AI", moduleName: "AI Computing", isCritical: true },
-      { bomId: bomHeader.id, lineNumber: 8, partId: parts[7].id, quantity: 1, moduleCode: "MOD-AI", moduleName: "AI Computing" },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 7,
+        partId: parts[6].id,
+        quantity: 1,
+        moduleCode: "MOD-AI",
+        moduleName: "AI Computing",
+        isCritical: true,
+      },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 8,
+        partId: parts[7].id,
+        quantity: 1,
+        moduleCode: "MOD-AI",
+        moduleName: "AI Computing",
+      },
       // Sensors Module
-      { bomId: bomHeader.id, lineNumber: 9, partId: parts[8].id, quantity: 1, moduleCode: "MOD-CAM", moduleName: "Camera & Sensors" },
-      { bomId: bomHeader.id, lineNumber: 10, partId: parts[9].id, quantity: 1, moduleCode: "MOD-CAM", moduleName: "Camera & Sensors", isCritical: true },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 9,
+        partId: parts[8].id,
+        quantity: 1,
+        moduleCode: "MOD-CAM",
+        moduleName: "Camera & Sensors",
+      },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 10,
+        partId: parts[9].id,
+        quantity: 1,
+        moduleCode: "MOD-CAM",
+        moduleName: "Camera & Sensors",
+        isCritical: true,
+      },
       // Flight Control Module
-      { bomId: bomHeader.id, lineNumber: 11, partId: parts[10].id, quantity: 1, moduleCode: "MOD-FC", moduleName: "Flight Control", isCritical: true },
-      { bomId: bomHeader.id, lineNumber: 12, partId: parts[11].id, quantity: 1, moduleCode: "MOD-FC", moduleName: "Flight Control", isCritical: true },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 11,
+        partId: parts[10].id,
+        quantity: 1,
+        moduleCode: "MOD-FC",
+        moduleName: "Flight Control",
+        isCritical: true,
+      },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 12,
+        partId: parts[11].id,
+        quantity: 1,
+        moduleCode: "MOD-FC",
+        moduleName: "Flight Control",
+        isCritical: true,
+      },
       // Airframe Module
-      { bomId: bomHeader.id, lineNumber: 13, partId: parts[12].id, quantity: 1, moduleCode: "MOD-AF", moduleName: "Airframe", isCritical: true },
-      { bomId: bomHeader.id, lineNumber: 14, partId: parts[13].id, quantity: 8, moduleCode: "MOD-AF", moduleName: "Airframe" },
-      { bomId: bomHeader.id, lineNumber: 15, partId: parts[14].id, quantity: 1, moduleCode: "MOD-AF", moduleName: "Airframe" },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 13,
+        partId: parts[12].id,
+        quantity: 1,
+        moduleCode: "MOD-AF",
+        moduleName: "Airframe",
+        isCritical: true,
+      },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 14,
+        partId: parts[13].id,
+        quantity: 8,
+        moduleCode: "MOD-AF",
+        moduleName: "Airframe",
+      },
+      {
+        bomId: bomHeader.id,
+        lineNumber: 15,
+        partId: parts[14].id,
+        quantity: 1,
+        moduleCode: "MOD-AF",
+        moduleName: "Airframe",
+      },
     ],
   });
   console.log("Created BOM");
@@ -1068,21 +1294,96 @@ async function main() {
   // Create inventory
   await prisma.inventory.createMany({
     data: [
-      { partId: parts[0].id, warehouseId: warehouse.id, quantity: 45, reservedQty: 24 },
-      { partId: parts[1].id, warehouseId: warehouse.id, quantity: 40, reservedQty: 24 },
-      { partId: parts[2].id, warehouseId: warehouse.id, quantity: 60, reservedQty: 12 },
-      { partId: parts[3].id, warehouseId: warehouse.id, quantity: 60, reservedQty: 12 },
-      { partId: parts[4].id, warehouseId: warehouse.id, quantity: 18, reservedQty: 6 },
-      { partId: parts[5].id, warehouseId: warehouse.id, quantity: 25, reservedQty: 3 },
-      { partId: parts[6].id, warehouseId: warehouse.id, quantity: 8, reservedQty: 3 },
-      { partId: parts[7].id, warehouseId: warehouse.id, quantity: 12, reservedQty: 3 },
-      { partId: parts[8].id, warehouseId: warehouse.id, quantity: 30, reservedQty: 3 },
-      { partId: parts[9].id, warehouseId: warehouse.id, quantity: 6, reservedQty: 3 },
-      { partId: parts[10].id, warehouseId: warehouse.id, quantity: 15, reservedQty: 3 },
-      { partId: parts[11].id, warehouseId: warehouse.id, quantity: 18, reservedQty: 3 },
-      { partId: parts[12].id, warehouseId: warehouse.id, quantity: 8, reservedQty: 3 },
-      { partId: parts[13].id, warehouseId: warehouse.id, quantity: 35, reservedQty: 24 },
-      { partId: parts[14].id, warehouseId: warehouse.id, quantity: 12, reservedQty: 3 },
+      {
+        partId: parts[0].id,
+        warehouseId: warehouse.id,
+        quantity: 45,
+        reservedQty: 24,
+      },
+      {
+        partId: parts[1].id,
+        warehouseId: warehouse.id,
+        quantity: 40,
+        reservedQty: 24,
+      },
+      {
+        partId: parts[2].id,
+        warehouseId: warehouse.id,
+        quantity: 60,
+        reservedQty: 12,
+      },
+      {
+        partId: parts[3].id,
+        warehouseId: warehouse.id,
+        quantity: 60,
+        reservedQty: 12,
+      },
+      {
+        partId: parts[4].id,
+        warehouseId: warehouse.id,
+        quantity: 18,
+        reservedQty: 6,
+      },
+      {
+        partId: parts[5].id,
+        warehouseId: warehouse.id,
+        quantity: 25,
+        reservedQty: 3,
+      },
+      {
+        partId: parts[6].id,
+        warehouseId: warehouse.id,
+        quantity: 8,
+        reservedQty: 3,
+      },
+      {
+        partId: parts[7].id,
+        warehouseId: warehouse.id,
+        quantity: 12,
+        reservedQty: 3,
+      },
+      {
+        partId: parts[8].id,
+        warehouseId: warehouse.id,
+        quantity: 30,
+        reservedQty: 3,
+      },
+      {
+        partId: parts[9].id,
+        warehouseId: warehouse.id,
+        quantity: 6,
+        reservedQty: 3,
+      },
+      {
+        partId: parts[10].id,
+        warehouseId: warehouse.id,
+        quantity: 15,
+        reservedQty: 3,
+      },
+      {
+        partId: parts[11].id,
+        warehouseId: warehouse.id,
+        quantity: 18,
+        reservedQty: 3,
+      },
+      {
+        partId: parts[12].id,
+        warehouseId: warehouse.id,
+        quantity: 8,
+        reservedQty: 3,
+      },
+      {
+        partId: parts[13].id,
+        warehouseId: warehouse.id,
+        quantity: 35,
+        reservedQty: 24,
+      },
+      {
+        partId: parts[14].id,
+        warehouseId: warehouse.id,
+        quantity: 12,
+        reservedQty: 3,
+      },
     ],
   });
   console.log("Created inventory");
@@ -1158,7 +1459,13 @@ async function main() {
         currency: "USD",
         lines: {
           create: [
-            { lineNumber: 1, productId: product.id, quantity: 6, unitPrice: 28500, lineTotal: 171000 },
+            {
+              lineNumber: 1,
+              productId: product.id,
+              quantity: 6,
+              unitPrice: 28500,
+              lineTotal: 171000,
+            },
           ],
         },
       },
@@ -1175,7 +1482,13 @@ async function main() {
         currency: "USD",
         lines: {
           create: [
-            { lineNumber: 1, productId: product.id, quantity: 3, unitPrice: 28500, lineTotal: 85500 },
+            {
+              lineNumber: 1,
+              productId: product.id,
+              quantity: 3,
+              unitPrice: 28500,
+              lineTotal: 85500,
+            },
           ],
         },
       },
@@ -1192,7 +1505,13 @@ async function main() {
         currency: "USD",
         lines: {
           create: [
-            { lineNumber: 1, productId: product.id, quantity: 8, unitPrice: 28500, lineTotal: 228000 },
+            {
+              lineNumber: 1,
+              productId: product.id,
+              quantity: 8,
+              unitPrice: 28500,
+              lineTotal: 228000,
+            },
           ],
         },
       },
@@ -1209,7 +1528,13 @@ async function main() {
         currency: "USD",
         lines: {
           create: [
-            { lineNumber: 1, productId: product.id, quantity: 12, unitPrice: 28500, lineTotal: 342000 },
+            {
+              lineNumber: 1,
+              productId: product.id,
+              quantity: 12,
+              unitPrice: 28500,
+              lineTotal: 342000,
+            },
           ],
         },
       },
@@ -1226,7 +1551,13 @@ async function main() {
         currency: "USD",
         lines: {
           create: [
-            { lineNumber: 1, productId: product.id, quantity: 5, unitPrice: 28500, lineTotal: 142500 },
+            {
+              lineNumber: 1,
+              productId: product.id,
+              quantity: 5,
+              unitPrice: 28500,
+              lineTotal: 142500,
+            },
           ],
         },
       },
@@ -1246,7 +1577,15 @@ async function main() {
         totalAmount: 15560,
         lines: {
           create: [
-            { lineNumber: 1, partId: parts[0].id, quantity: 40, unitPrice: 389, lineTotal: 15560, receivedQty: 40, status: "received" },
+            {
+              lineNumber: 1,
+              partId: parts[0].id,
+              quantity: 40,
+              unitPrice: 389,
+              lineTotal: 15560,
+              receivedQty: 40,
+              status: "received",
+            },
           ],
         },
       },
@@ -1261,7 +1600,15 @@ async function main() {
         totalAmount: 13200,
         lines: {
           create: [
-            { lineNumber: 1, partId: parts[1].id, quantity: 48, unitPrice: 275, lineTotal: 13200, receivedQty: 48, status: "received" },
+            {
+              lineNumber: 1,
+              partId: parts[1].id,
+              quantity: 48,
+              unitPrice: 275,
+              lineTotal: 13200,
+              receivedQty: 48,
+              status: "received",
+            },
           ],
         },
       },
@@ -1276,7 +1623,14 @@ async function main() {
         totalAmount: 6990,
         lines: {
           create: [
-            { lineNumber: 1, partId: parts[6].id, quantity: 10, unitPrice: 699, lineTotal: 6990, status: "pending" },
+            {
+              lineNumber: 1,
+              partId: parts[6].id,
+              quantity: 10,
+              unitPrice: 699,
+              lineTotal: 6990,
+              status: "pending",
+            },
           ],
         },
       },
@@ -1291,7 +1645,15 @@ async function main() {
         totalAmount: 39950,
         lines: {
           create: [
-            { lineNumber: 1, partId: parts[9].id, quantity: 10, unitPrice: 3995, lineTotal: 39950, receivedQty: 4, status: "partial" },
+            {
+              lineNumber: 1,
+              partId: parts[9].id,
+              quantity: 10,
+              unitPrice: 3995,
+              lineTotal: 39950,
+              receivedQty: 4,
+              status: "partial",
+            },
           ],
         },
       },
@@ -1306,7 +1668,14 @@ async function main() {
         totalAmount: 17980,
         lines: {
           create: [
-            { lineNumber: 1, partId: parts[4].id, quantity: 20, unitPrice: 899, lineTotal: 17980, status: "pending" },
+            {
+              lineNumber: 1,
+              partId: parts[4].id,
+              quantity: 20,
+              unitPrice: 899,
+              lineTotal: 17980,
+              status: "pending",
+            },
           ],
         },
       },
